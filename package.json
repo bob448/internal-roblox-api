@@ -31,29 +31,11 @@
             ],
             "default": "./dist/js/index.js"
         },
-        "./wrappers": {
+        "./*": {
             "types": [
-                "./dist/js/wrappers.d.ts"
+                "./dist/js/*.d.ts"
             ],
-            "default": "./dist/js/wrappers.js"
-        },
-        "./endpoints": {
-            "types": [
-                "./dist/js/endpoints.d.ts"
-            ],
-            "default": "./dist/js/endpoints.js"
-        },
-        "./schema": {
-            "types": [
-                "./dist/js/schema.d.ts"
-            ],
-            "default": "./dist/js/schema.js"
-        },
-        "./link": {
-            "types": [
-                "./dist/js/link.d.ts"
-            ],
-            "default": "./dist/js/link.js"
+            "default": "./dist/js/*.js"
         },
         "./utils/*": {
             "types": "./dist/js/utils/*.d.ts",
