@@ -28,9 +28,9 @@
     "exports": {
         ".": {
             "types": [
-                "./dist/js/*.d.ts"
+                "./dist/js/index.d.ts"
             ],
-            "default": "./dist/*.s"
+            "default": "./dist/index.js"
         },
         "./wrappers": {
             "types": [
