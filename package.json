@@ -29,7 +29,7 @@
             "types": [
                 "./dist/js/index.d.ts"
             ],
-            "default": "./dist/index.js"
+            "default": "./dist/js/index.js"
         },
         "./wrappers": {
             "types": [
