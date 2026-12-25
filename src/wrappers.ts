@@ -166,7 +166,9 @@ export async function requestPlaceServers(
 
     if (queryParams.size > 0) requestUrl += `?${queryParams}`;
 
-    return await fetch(requestUrl);
+    return await fetch(requestUrl, {
+        credentials: (includeAuth && "include") || undefined,
+    });
 }
 
 export async function getPlaceServers(
