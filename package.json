@@ -2,7 +2,6 @@
     "name": "internal-roblox-api",
     "version": "1.0.3",
     "description": "",
-    "main": "index.js",
     "scripts": {
         "test:build": "pnpm build && tsc -p ./tests/tsconfig.json",
         "test": "pnpm test:build && node ./dist/tests/index.js",
