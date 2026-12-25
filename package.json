@@ -55,7 +55,7 @@
             ],
             "default": "./dist/js/link.js"
         },
-        "./src/utils/*": {
+        "./utils/*": {
             "types": "./dist/js/utils/*.d.ts",
             "default": "./dist/js/utils/*.js"
         }
