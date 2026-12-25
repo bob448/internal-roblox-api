@@ -1,13 +1,7 @@
 import { setQueryParamIfDefined } from "./utils/queryParams.js";
 import { ensureOk } from "./utils/response.js";
 import { sleep } from "./utils/sleep.js";
-import {
-    placeServersEndpoint,
-    placeToUniverseEndpoint,
-    thumbnailBatchEndpoint,
-    universePlacesEndpoint,
-    userInfoEndpoint,
-} from "./endpoints.js";
+import { endpoints } from "./endpoints.js";
 import type {
     PlaceServers,
     PlaceServersItem,
@@ -23,7 +17,7 @@ export async function requestPlaceToUniverse(
     placeId: number | string,
 ): Promise<Response> {
     return await fetch(
-        placeToUniverseEndpoint.replace("{placeId}", placeId.toString()),
+        endpoints.placeToUniverse.replace("{placeId}", placeId.toString()),
     );
 }
 
@@ -48,7 +42,7 @@ export async function placeToUniverse(
 export async function requestThumbnailBatch(
     request: ThumbnailBatchRequest,
 ): Promise<Response> {
-    return await fetch(thumbnailBatchEndpoint, {
+    return await fetch(endpoints.thumbnailBatch, {
         body: JSON.stringify(request),
         method: "POST",
     });
@@ -82,7 +76,7 @@ export async function requestUniversePlaces(
     setQueryParamIfDefined(queryParams, "cursor", cursor);
     setQueryParamIfDefined(queryParams, "sortOrder", sortOrder);
 
-    let requestUrl = universePlacesEndpoint.replace(
+    let requestUrl = endpoints.universePlaces.replace(
         "{universeId}",
         universeId.toString(),
     );
@@ -166,7 +160,7 @@ export async function requestPlaceServers(
     setQueryParamIfDefined(queryParams, "cursor", cursor);
     setQueryParamIfDefined(queryParams, "excludeFullGames", excludeFullGames);
 
-    let requestUrl = placeServersEndpoint
+    let requestUrl = endpoints.placeServers
         .replace("{placeId}", placeId.toString())
         .replace("{serverType}", serverType.toString());
 
@@ -258,7 +252,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
 export async function requestUserInfo(
     request: UserInfoRequest,
 ): Promise<Response> {
-    return await fetch(userInfoEndpoint, {
+    return await fetch(endpoints.userInfo, {
         method: "POST",
         body: JSON.stringify(request),
     });
