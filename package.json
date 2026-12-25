@@ -9,7 +9,6 @@
         "build": "tsc -b",
         "prepare": "pnpm build"
     },
-    "types": "./dist/index.d.ts",
     "keywords": [],
     "author": "",
     "license": "ISC",
@@ -27,10 +26,25 @@
         "typescript": "7.1.2"
     },
     "exports": {
-        ".": "./dist/index.js",
-        "./wrappers": "./dist/js/wrappers.js",
-        "./endpoints": "./dist/js/endpoints.js",
-        "./schema": "./dist/js/schema.js",
-        "./link": "./dist/js/link.js"
+        ".": {
+            "types": "./dist/js/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./wrappers": {
+            "types": "./dist/js/wrappers.d.ts",
+            "default": "./dist/js/wrappers.js"
+        },
+        "./endpoints": {
+            "types": "./dist/js/endpoints.d.ts",
+            "default": "./dist/js/endpoints.js"
+        },
+        "./schema": {
+            "types": "./dist/js/schema.d.ts",
+            "default": "./dist/js/schema.js"
+        },
+        "./link": {
+            "types": "./dist/js/link.d.ts",
+            "default": "./dist/js/link.js"
+        }
     }
 }
