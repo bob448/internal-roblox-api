@@ -28,8 +28,9 @@
     },
     "exports": {
         ".": "./dist/index.js",
-        "./wrappers": "./dist/wrappers.js",
-        "./endpoints": "./dist/endpoints.js",
-        "./schema": "./dist/schema.js"
+        "./wrappers": "./dist/js/wrappers.js",
+        "./endpoints": "./dist/js/endpoints.js",
+        "./schema": "./dist/js/schema.js",
+        "./link": "./dist/js/link.js"
     }
 }
