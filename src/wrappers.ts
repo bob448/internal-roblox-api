@@ -148,6 +148,7 @@ export async function requestPlaceServers(
     placeId: number | string,
     serverType: number | string,
     includeAuth?: boolean,
+    auth?: string,
     orderBy?: string | number,
     limit?: string | number,
     cursor?: string,
@@ -167,7 +168,8 @@ export async function requestPlaceServers(
     if (queryParams.size > 0) requestUrl += `?${queryParams}`;
 
     return await fetch(requestUrl, {
-        credentials: (includeAuth && "include") || undefined,
+        credentials: (includeAuth && !auth && "include") || undefined,
+        headers: (includeAuth && auth && [["Cookie", auth]]) || undefined,
     });
 }
 
@@ -175,6 +177,7 @@ export async function getPlaceServers(
     placeId: number | string,
     serverType: number | string,
     includeAuth?: boolean,
+    auth?: string,
     orderBy?: string | number,
     limit?: string | number,
     cursor?: string,
@@ -184,6 +187,7 @@ export async function getPlaceServers(
         placeId,
         serverType,
         includeAuth,
+        auth,
         orderBy,
         limit,
         cursor,
@@ -205,6 +209,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
     placeId: Id,
     serverType: number | string,
     includeAuth?: boolean,
+    auth?: string,
     orderBy?: string | number,
     limit?: string | number,
     excludeFullGames?: boolean,
@@ -213,6 +218,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
         placeId,
         serverType,
         includeAuth,
+        auth,
         orderBy,
         limit,
         undefined,
@@ -232,6 +238,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
             placeId,
             serverType,
             includeAuth,
+            auth,
             orderBy,
             limit,
             cursor,
