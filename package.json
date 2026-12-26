@@ -6,7 +6,7 @@
         "test:build": "pnpm build && tsc -p ./tests/tsconfig.json",
         "test": "pnpm test:build && node ./dist/tests/index.js",
         "build": "tsc -b",
-        "prepare": "pnpm build"
+        "prepack": "pnpm build"
     },
     "keywords": [],
     "author": "",
