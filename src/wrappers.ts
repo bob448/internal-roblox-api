@@ -199,8 +199,19 @@ export async function getPlaceServers(
     return (await response.json()) as PlaceServers;
 }
 
-export const placeServersDelay = 300;
-export const placeServersRateLimitDelay = 45 * 1000;
+export const defaultPlaceServersDelay: PlaceServersDelay = {
+    delayMs: 300,
+    rateLimitDelay: 45 * 1000,
+};
+
+/**
+ * delayMs: how long to wait in between getting each page.
+ * rateLimitDelay: how long to wait before trying to get a page again after getting rate limited.
+ */
+export interface PlaceServersDelay {
+    delayMs: number;
+    rateLimitDelay: number;
+}
 
 /**
  * This endpoint has a rate limit, so this function may take some time to complete.
@@ -213,6 +224,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
     orderBy?: string | number,
     limit?: string | number,
     excludeFullGames?: boolean,
+    delayOptions: PlaceServersDelay = defaultPlaceServersDelay,
 ): AsyncGenerator<PlaceServersItem[]> {
     let response = await requestPlaceServers(
         placeId,
@@ -232,7 +244,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
     // status code 429 means rate limited for this endpoint.
     // when rate limited, a minute has to go by before another request is made.
     while (cursor || response.status == 429) {
-        if (response.status == 429) await sleep(placeServersRateLimitDelay);
+        if (response.status == 429) await sleep(delayOptions.rateLimitDelay);
 
         response = await requestPlaceServers(
             placeId,
@@ -254,7 +266,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
 
         yield placeServers.data!;
 
-        await sleep(placeServersDelay);
+        await sleep(delayOptions.delayMs);
     }
 }
 
