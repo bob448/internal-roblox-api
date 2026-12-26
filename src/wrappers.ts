@@ -215,6 +215,8 @@ export interface PlaceServersDelay {
 
 /**
  * This endpoint has a rate limit, so this function may take some time to complete.
+ *
+ * @argument rateLimitMax how many times it can retry after getting ratelimited
  */
 export async function* getAllPlaceServers<Id extends number | string>(
     placeId: Id,
@@ -225,6 +227,7 @@ export async function* getAllPlaceServers<Id extends number | string>(
     limit?: string | number,
     excludeFullGames?: boolean,
     delayOptions: PlaceServersDelay = defaultPlaceServersDelay,
+    rateLimitMax: number = 3,
 ): AsyncGenerator<PlaceServersItem[]> {
     let response = await requestPlaceServers(
         placeId,
@@ -241,10 +244,17 @@ export async function* getAllPlaceServers<Id extends number | string>(
 
     if (response.ok && placeServers.data) yield placeServers.data;
 
+    let rateLimitedCount = 0;
+
     // status code 429 means rate limited for this endpoint.
     // when rate limited, a minute has to go by before another request is made.
     while (cursor || response.status == 429) {
-        if (response.status == 429) await sleep(delayOptions.rateLimitDelay);
+        if (response.status == 429) {
+            if (rateLimitedCount > rateLimitMax) return;
+
+            if (rateLimitedCount) await sleep(delayOptions.rateLimitDelay);
+            rateLimitedCount++;
+        }
 
         response = await requestPlaceServers(
             placeId,
