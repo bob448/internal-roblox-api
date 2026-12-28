@@ -11,7 +11,7 @@ export function getServerLaunchURI(
     return `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${serverId}`;
 }
 
-const placeIdRegex = /https:\/\/www.roblox.com\/games\/(?<id>\d+).*/;
+const placeIdRegex = /https:\/\/(.*)\.(.*)\/games\/(?<id>\d+).*/;
 
 /**
  * Gets the place id from a roblox place url
