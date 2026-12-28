@@ -9,6 +9,7 @@ import {
     placeToUniverse,
 } from "../../dist/js/wrappers.js";
 import type { ThumbnailBatchRequest } from "../../dist/js/schema.js";
+import { getPlaceId } from "../../dist/js/link.js";
 
 export function registerTests(context: TestContext) {
     context.test("wrappers", (context) => {
@@ -23,7 +24,20 @@ export function registerTests(context: TestContext) {
                 format: "webp",
             },
         ];
+        const testPlaceUrls = [
+            "https://www.roblox.com/games/1818",
+            "https://www.roblox.com/games/1818/",
+            "https://www.roblox.com/games/1818/123#!/game-instances/test123/",
+            "https://www.roblox.com/games/1818/123#!/game-instances/test123//",
+        ];
 
+        context.test("place url to place id", (context) => {
+            for (const url of testPlaceUrls) {
+                context.assert.notStrictEqual(getPlaceId(url), undefined);
+
+                context.log(`got place id ${getPlaceId(url)} from "${url}"`);
+            }
+        });
         context.test("user info", (context) => {
             context.assert.doesNotThrow(() =>
                 getUserInfo({
