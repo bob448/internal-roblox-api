@@ -29,6 +29,9 @@ export function registerTests(context: TestContext) {
             "https://www.roblox.com/games/1818/",
             "https://www.roblox.com/games/1818/123#!/game-instances/test123/",
             "https://www.roblox.com/games/1818/123#!/game-instances/test123//",
+            "https://localhost:8080/games/1818/",
+            "http://localhost:8080/1818//",
+            "http://localhost:8080/games/1818/123#!/game-instances/test123",
         ];
 
         context.test("place url to place id", (context) => {
